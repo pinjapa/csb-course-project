@@ -82,6 +82,8 @@ class ResultsView(generic.DetailView):
     model = Question
     template_name = "polls/results.html"
 
+
+
 # Your existing voting logic
 @login_required
 @require_POST
@@ -113,7 +115,17 @@ def vote(request, question_id):
         reverse("polls:results", args=(question.id,))
     )
 
+
+
 def detail(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
     return render(request, "polls/detail.html", {"question": question})
 
+def admin_results(request, question_id):
+    question = get_object_or_404(Question, pk=question_id)
+
+    return render(
+        request,
+        "polls/results.html",
+        {"question": question}
+    )
