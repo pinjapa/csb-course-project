@@ -43,6 +43,7 @@ class IndexView(generic.ListView):
                 ]
 
         return context
+
 #Fix to sql injection
 #     
 #    def get_context_data(self, **kwargs):
