@@ -11,6 +11,13 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-4tu&q#194n$0qqv$@-=3j!_r)a$+92^ufvdr+kz8-x$-1hh+ba'
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -39,12 +46,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # fix to brute force
-    'axes',
+    #'axes',
 ]
 
 MIDDLEWARE = [
     # fix to brute force
-    'axes.middleware.AxesMiddleware',
+    #'axes.middleware.AxesMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -134,13 +141,13 @@ MAILERS = {
 # fix to brute force
 AUTHENTICATION_BACKENDS = [
     # fix to brute force
-    'axes.backends.AxesStandaloneBackend',
+    #'axes.backends.AxesStandaloneBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
 
 # fix to brute force
-AXES_FAILURE_LIMIT = 5
-AXES_COOLOFF_TIME = 1 # 1 hour
-AXES_LOCKOUT_PARAMETERS = ["username", "ip_address"]
-AXES_RESET_ON_SUCCESS = True
-AXES_HANDLER = "axes.handlers.database.AxesDatabaseHandler"
+#AXES_FAILURE_LIMIT = 5
+#AXES_COOLOFF_TIME = 1 # 1 hour
+#AXES_LOCKOUT_PARAMETERS = ["username", "ip_address"]
+#AXES_RESET_ON_SUCCESS = True
+#AXES_HANDLER = "axes.handlers.database.AxesDatabaseHandler"
