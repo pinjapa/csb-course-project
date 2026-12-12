@@ -1,24 +1,17 @@
 li a {
     color: green;
-    text-align: center;
 }
 
-h1 {
-    color: green;
-    text-align: center;
-    background-color: white;
-
-}
 body {
     background-color: white; 
     background-image: url("images/background.png");
     background-repeat: no-repeat;
-    background-position: center;
-    text-align: center;
-    margin-top: 30%;
+    background-position: top center;
+
+    text-align: top center;
+    margin-left: 60px;
 }
 
 label {
   display: block;
-  background-color: white;
 }
