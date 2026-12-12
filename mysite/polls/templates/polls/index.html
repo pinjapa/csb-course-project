@@ -9,6 +9,17 @@
 <body>
     <h1>Pussikalja App</h1>
 
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}!</p>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+    {% endif %}
+
     <form method="get" action="{% url 'polls:index' %}">
         <label for="site-search">Search the site:</label>
         <input type="search" id="site-search" name="polls_search" value="{{ search_query }}">

@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<title>Poll detail</title>
+<html>
+<head>
+    <title>Poll detail</title>
+</head>
+    
 <form action="{% url 'polls:vote' question.id %}" method="post">
 {% csrf_token %}
 <fieldset>
@@ -12,3 +16,4 @@
 </fieldset>
 <input type="submit" value="Vote">
 </form>
+</html>
