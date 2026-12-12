@@ -1,7 +1,24 @@
 li a {
     color: green;
+    text-align: center;
 }
 
+h1 {
+    color: green;
+    text-align: center;
+    background-color: white;
+
+}
 body {
-    background: white url("images/background.png") no-repeat;
+    background-color: white; 
+    background-image: url("images/background.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    text-align: center;
+    margin-top: 30%;
+}
+
+label {
+  display: block;
+  background-color: white;
 }

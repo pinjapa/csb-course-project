@@ -1,17 +1,44 @@
-{% load static %}
-
-<link rel="stylesheet" href="{% static 'polls/style.css' %}">
+<!DOCTYPE html>
 <html lang="en-US">
-    <body>
-        {% if latest_question_list %}
+<head>
+    {% load static %}
+    <title>Polls index</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+
+<body>
+    <h1>Pussikalja App</h1>
+
+    <form method="get" action="{% url 'polls:index' %}">
+        <label for="site-search">Search the site:</label>
+        <input type="search" id="site-search" name="polls_search" value="{{ search_query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if search_query %}
+        <h2>Search results</h2>
+        {% if search_results %}
+            <ul>
+            {% for result in search_results %}
+                <li>{{ result }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No matching questions found.</p>
+        {% endif %}
+    {% endif %}
+
+    {% if latest_question_list %}
         <ul>
         {% for question in latest_question_list %}
-            <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
+            <li>
+                <a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}
+                </a>
+            </li>
     {% endfor %}
         </ul>
-        {% else %}
+    {% else %}
         <p>No polls are available.</p>
     {% endif %}
-    </body>
-    
+</body>
 </html>

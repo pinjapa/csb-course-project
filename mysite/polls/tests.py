@@ -104,6 +104,33 @@ class QuestionIndexViewTests(TestCase):
             [question2, question1],
         )
 
+    def test_search_displays_matching_questions_below_the_form(self):
+        create_question(question_text="Find this question.", days=-1)
+        create_question(question_text="A different question.", days=-1)
+
+        response = self.client.get(
+            reverse("polls:index"),
+            {"polls_search": "Find"},
+        )
+
+        self.assertEqual(
+            response.context["search_results"],
+            ["Find this question."],
+        )
+        self.assertContains(response, "Find this question.")
+        self.assertLess(
+            response.content.index(b"</form>"),
+            response.content.index(b"<h2>Search results</h2>"),
+        )
+
+    def test_search_displays_message_when_no_questions_match(self):
+        response = self.client.get(
+            reverse("polls:index"),
+            {"polls_search": "No match"},
+        )
+
+        self.assertContains(response, "No matching questions found.")
+
 class QuestionDetailViewTests(TestCase):
     def test_future_question(self):
         """
