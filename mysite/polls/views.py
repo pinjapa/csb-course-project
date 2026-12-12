@@ -21,22 +21,46 @@ class IndexView(generic.ListView):
         """
         return Question.objects.filter(pub_date__lte=timezone.now()).order_by("-pub_date")[:5]
 
+#injection
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+
         query = self.request.GET.get("polls_search", "").strip()
         context["search_query"] = query
         context["search_results"] = []
 
         if query:
             table_name = connection.ops.quote_name(Question._meta.db_table)
+
             with connection.cursor() as cursor:
                 cursor.execute(
-                    f"SELECT question_text FROM {table_name} WHERE question_text LIKE %s",
-                    [f"%{query}%"],
+                    f"SELECT question_text FROM {table_name} "
+                    f"WHERE question_text LIKE '%{query}%'"
                 )
-                context["search_results"] = [row[0] for row in cursor.fetchall()]
+
+                context["search_results"] = [
+                    row[0] for row in cursor.fetchall()
+                ]
 
         return context
+#Fix to sql injection
+#     
+#    def get_context_data(self, **kwargs):
+#        context = super().get_context_data(**kwargs)
+#        query = self.request.GET.get("polls_search", "").strip()
+#        context["search_query"] = query
+#        context["search_results"] = []
+#
+#        if query:
+#            table_name = connection.ops.quote_name(Question._meta.db_table)
+#            with connection.cursor() as cursor:
+#                cursor.execute(
+#                    f"SELECT question_text FROM {table_name} WHERE question_text LIKE %s",
+#                    [f"%{query}%"],
+#                )
+#                context["search_results"] = [row[0] for row in cursor.fetchall()]
+#
+#        return context
 
 class DetailView(generic.DetailView):
     model = Question
