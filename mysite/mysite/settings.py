@@ -46,12 +46,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # fix to brute force
+    # flaw 5 fix: brute force
     #'axes',
 ]
 
 MIDDLEWARE = [
-    # fix to brute force
+    # flaw 5 fix: brute force
     #'axes.middleware.AxesMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -96,20 +96,24 @@ DATABASES = {
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
+# flaw 4: app accepts weak passwords (example 1234, password)
+AUTH_PASSWORD_VALIDATORS = []
+
+# flaw 4 fix: add passwords validators
+#AUTH_PASSWORD_VALIDATORS = [
+#    {
+#        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+#    },
+#    {
+#        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+#    },
+#    {
+#        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+#    },
+#    {
+#        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+#    },
+#]
 
 
 # Internationalization
@@ -139,23 +143,23 @@ MAILERS = {
     },
 }
 
-# fix to brute force
+#flaw 5 fix: brute force/logging monitoring failure
 AUTHENTICATION_BACKENDS = [
     # fix to brute force
     #'axes.backends.AxesStandaloneBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
 
-# fix to brute force/logging monitoring failure
+# flaw 5 fix: brute force/logging monitoring failure
 #AXES_FAILURE_LIMIT = 5
 #AXES_COOLOFF_TIME = 1 # 1 hour
 #AXES_LOCKOUT_PARAMETERS = ["username", "ip_address"]
 #AXES_RESET_ON_SUCCESS = True
 #AXES_HANDLER = "axes.handlers.database.AxesDatabaseHandler"
 
-# Cryptographic Failure
+# flaw 2: Cryptographic Failure
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.MD5PasswordHasher",
-    # fix changing the hasher to safe PBDF2"
+    # flaw 2 fix: changing the hasher to safe PBDF2"
     #"django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
