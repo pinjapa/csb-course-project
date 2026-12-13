@@ -34,5 +34,6 @@ pages available
   ### (3) Injection
   Search bar in /polls 
   ### (4) Identification and Authentication Failures
+  No passwords validation when creating a new user
   ### (5) Security Logging and Monitoring Failures.
   Brute force can be used for logging in
