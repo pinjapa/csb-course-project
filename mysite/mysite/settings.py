@@ -146,7 +146,7 @@ AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
 ]
 
-# fix to brute force
+# fix to brute force/logging monitoring failure
 #AXES_FAILURE_LIMIT = 5
 #AXES_COOLOFF_TIME = 1 # 1 hour
 #AXES_LOCKOUT_PARAMETERS = ["username", "ip_address"]
@@ -156,6 +156,6 @@ AUTHENTICATION_BACKENDS = [
 # Cryptographic Failure
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.MD5PasswordHasher",
-    # fix changing the hasher to PBDF"
+    # fix changing the hasher to safe PBDF2"
     #"django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]

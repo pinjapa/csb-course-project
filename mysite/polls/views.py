@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
 from django.views.decorators.http import require_POST
+from django.contrib.admin.views.decorators import staff_member_required
 
 from .models import Choice, Question
 
@@ -115,17 +116,18 @@ def vote(request, question_id):
         reverse("polls:results", args=(question.id,))
     )
 
-
-
-def detail(request, question_id):
-    question = get_object_or_404(Question, pk=question_id)
-    return render(request, "polls/detail.html", {"question": question})
-
+#fix: broken access control
+#@staff_member_required
 def admin_results(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
 
     return render(
         request,
-        "polls/results.html",
+        "polls/admin_results.html",
         {"question": question}
     )
+
+
+def detail(request, question_id):
+    question = get_object_or_404(Question, pk=question_id)
+    return render(request, "polls/detail.html", {"question": question})

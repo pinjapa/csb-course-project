@@ -1,0 +1,31 @@
+<h1>{{ question.question_text }}</h1>
+
+{% if user.is_authenticated %}
+    <p>
+        <strong>Status:</strong> You are logged in.
+    </p>
+{% else %}
+    <p>
+        <strong>Status:</strong> You are not logged in.
+    </p>
+{% endif %}
+
+<h2>Poll Results</h2>
+
+<ul>
+    {% for choice in question.choice_set.all %}
+        <li>
+            {{ choice.choice_text }}:
+            {{ choice.votes }} votes
+        </li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<h3>Administrator Information</h3>
+
+<p>
+    <strong>Poll publication date:</strong>
+    {{ question.pub_date|date:"d M Y, H:i" }}
+</p>
