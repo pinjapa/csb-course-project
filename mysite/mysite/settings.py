@@ -152,3 +152,10 @@ AUTHENTICATION_BACKENDS = [
 #AXES_LOCKOUT_PARAMETERS = ["username", "ip_address"]
 #AXES_RESET_ON_SUCCESS = True
 #AXES_HANDLER = "axes.handlers.database.AxesDatabaseHandler"
+
+# Cryptographic Failure
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.MD5PasswordHasher",
+    # fix changing the hasher to PBDF"
+    #"django.contrib.auth.hashers.PBKDF2PasswordHasher",
+]
